@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="NusaStat — Indonesia in numbers: population, economy, health, education and the 38 provinces, with real figures, sources and charts. Works offline in your browser.">
+<meta name="theme-color" content="#0b3d26">
+<title>NusaStat — Indonesia in Numbers</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#view">Skip to main content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#/" aria-label="NusaStat home">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span class="brand-text"><strong>NusaStat</strong><span class="brand-sub">Indonesia in Numbers</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#/" data-nav="overview">Overview</a>
+      <a href="#/population" data-nav="population">Population</a>
+      <a href="#/economy" data-nav="economy">Economy</a>
+      <a href="#/health" data-nav="health">Health</a>
+      <a href="#/education" data-nav="education">Education</a>
+      <a href="#/regions" data-nav="regions">Regions</a>
+      <a href="#/data" data-nav="data">Data &amp; sources</a>
+    </nav>
+    <p class="header-tag">BPS · World Bank · WHO · 2024</p>
+  </div>
+</header>
+<main id="view" class="view" tabindex="-1"></main>
+<noscript><p style="max-width:1080px;margin:0 auto;padding:1rem">NusaStat needs JavaScript turned on: the figures, charts and tables are all computed in your browser, and nothing is sent anywhere.</p></noscript>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p><strong>NusaStat</strong> presents Indonesia’s national statistics — population, economy, health, education and the provinces — with every figure labelled by source and year.</p>
+    <p>Figures come from BPS (Statistics Indonesia), the World Bank, WHO and Indonesia’s ministries, as published by November 2026. Last updated November 2026. This site is not affiliated with BPS or any government body. It runs entirely offline: the data ships in its own files and nothing is fetched from a network.</p>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

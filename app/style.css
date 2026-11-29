@@ -1,0 +1,301 @@
+/* NusaStat — Indonesia in Numbers. Original design: deep forest green,
+   warm amber and terracotta on cream paper. System fonts only, so the site
+   needs no font files and works fully offline. */
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: #f7f3e8;
+  color: #1f2a22;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+h1, h2, h3, .stat-value, .brand-text, .site-nav a {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 0.5rem; color: #0b3d26; }
+h2 { font-size: 1.25rem; line-height: 1.3; margin: 0 0 0.6rem; color: #0b3d26; }
+h3 { font-size: 1.05rem; margin: 0 0 0.4rem; }
+p { margin: 0 0 0.8rem; }
+
+a { color: #0b5d3b; }
+a:hover { color: #c2703d; }
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: #0b3d26;
+  color: #fff;
+  padding: 0.6rem 1rem;
+  z-index: 10;
+}
+.skip-link:focus { left: 0; color: #fff; }
+
+/* ---------- header ---------- */
+
+.site-header {
+  background: #0b3d26;
+  color: #f7f3e8;
+  border-bottom: 4px solid #d9a441;
+}
+.header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.2rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: #f7f3e8;
+}
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: #d9a441;
+  color: #0b3d26;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+.brand-text strong { font-size: 1.3rem; letter-spacing: 0.02em; }
+.brand-sub { font-size: 0.78rem; color: #d9c9a3; }
+.site-nav { display: flex; flex-wrap: wrap; gap: 0.1rem 0.2rem; }
+.site-nav a {
+  color: #e8e0c8;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.35rem;
+}
+.site-nav a:hover { background: #14532d; color: #fff; }
+.site-nav a[aria-current="page"] { background: #d9a441; color: #0b3d26; }
+.header-tag {
+  margin-left: auto;
+  font-size: 0.82rem;
+  color: #d9c9a3;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ---------- layout ---------- */
+
+.view {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.4rem 1rem 2rem;
+}
+.page-intro { font-size: 1.08rem; max-width: 62ch; color: #3a463c; }
+
+.grid { display: grid; gap: 1rem; }
+.grid-2 { grid-template-columns: 1fr 1fr; }
+
+.card {
+  background: #fffdf6;
+  border: 1px solid #ddd2b8;
+  border-radius: 0.6rem;
+  padding: 1.1rem 1.2rem;
+  box-shadow: 0 1px 3px rgba(31, 42, 34, 0.08);
+}
+.card-link { margin: 0.6rem 0 0; font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.95rem; }
+.chart-wrap { width: 100%; }
+canvas.chart { width: 100%; display: block; }
+.chart-note { font-size: 0.92rem; color: #5c6656; margin: 0.6rem 0 0; }
+.source-note { font-size: 0.82rem; color: #7a7263; margin: 0.5rem 0 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+.empty { color: #5c6656; font-style: italic; }
+
+/* ---------- stat tiles ---------- */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.8rem;
+  margin: 1rem 0 1.2rem;
+}
+.stat {
+  background: #fffdf6;
+  border: 1px solid #ddd2b8;
+  border-top: 4px solid #0b5d3b;
+  border-radius: 0.5rem;
+  padding: 0.8rem 0.9rem;
+}
+.stat:nth-child(4n+2) { border-top-color: #c2703d; }
+.stat:nth-child(4n+3) { border-top-color: #d9a441; }
+.stat:nth-child(4n+4) { border-top-color: #3f6d8a; }
+.stat-label {
+  margin: 0 0 0.2rem;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #5c6656;
+}
+.stat-value { margin: 0; font-size: 1.45rem; font-weight: 700; color: #0b3d26; line-height: 1.2; }
+.stat-note { margin: 0.25rem 0 0; font-size: 0.82rem; color: #5c6656; }
+
+/* ---------- legend, ranks, facts ---------- */
+
+.legend {
+  list-style: none;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 0.88rem;
+}
+.legend li { display: flex; align-items: center; gap: 0.4rem; }
+.swatch { display: inline-block; width: 0.85rem; height: 0.85rem; border-radius: 0.2rem; }
+
+.rank-list { list-style: none; margin: 0; padding: 0; }
+.rank-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid #eee6d2;
+}
+.rank-list li:last-child { border-bottom: 0; }
+.rank-num {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-weight: 800;
+  color: #c2703d;
+  min-width: 1.4rem;
+}
+.rank-name { flex: 1; font-weight: 700; }
+.rank-value { font-family: 'Segoe UI', system-ui, sans-serif; color: #5c6656; }
+
+.facts { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem 2rem; }
+.facts div { border-top: 1px solid #eee6d2; padding-top: 0.5rem; }
+.facts dt { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #5c6656; }
+.facts dd { margin: 0.15rem 0 0; }
+
+/* ---------- tables ---------- */
+
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.92rem; }
+caption { text-align: left; font-size: 0.85rem; color: #5c6656; padding-bottom: 0.4rem; }
+th, td { padding: 0.5rem 0.6rem; border-bottom: 1px solid #eee6d2; text-align: left; vertical-align: top; }
+thead th { background: #f0ead6; color: #0b3d26; font-size: 0.85rem; }
+tbody tr:nth-child(even) { background: #faf7ec; }
+tbody tr:hover { background: #f3ecd4; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.sort-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: #0b3d26;
+  cursor: pointer;
+  text-align: left;
+}
+.sort-btn:hover { color: #c2703d; }
+
+/* ---------- forms & controls ---------- */
+
+.field { display: flex; flex-direction: column; gap: 0.25rem; }
+.field label { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.85rem; font-weight: 600; color: #3a463c; }
+input[type="search"], input[type="text"], select, textarea {
+  font: inherit;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 0.95rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #b9ac8d;
+  border-radius: 0.4rem;
+  background: #fff;
+  color: #1f2a22;
+  width: 100%;
+}
+input:focus, select:focus, textarea:focus, button:focus { outline: 3px solid #d9a441; outline-offset: 1px; }
+
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 0.8rem;
+  background: #fffdf6;
+  border: 1px solid #ddd2b8;
+  border-radius: 0.6rem;
+  padding: 0.9rem 1rem;
+  margin: 0 0 1rem;
+}
+.year-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  background: #fffdf6;
+  border: 1px solid #ddd2b8;
+  border-radius: 0.6rem;
+  padding: 0.8rem 1rem;
+  margin: 0 0 1rem;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+.year-picker label { font-weight: 700; color: #0b3d26; }
+.year-picker select { width: auto; min-width: 7rem; }
+.year-note { font-size: 0.9rem; color: #5c6656; }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.4rem 0; }
+.btn {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.5rem 0.95rem;
+  border-radius: 0.4rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-primary { background: #0b5d3b; color: #fff; }
+.btn-primary:hover { background: #0b3d26; color: #fff; }
+.btn-ghost { background: #fffdf6; border-color: #b9ac8d; color: #0b3d26; }
+.btn-ghost:hover { border-color: #0b5d3b; color: #0b5d3b; }
+.btn-small { padding: 0.3rem 0.6rem; font-size: 0.85rem; }
+
+.detail-card { margin-bottom: 1rem; border-left: 5px solid #d9a441; scroll-margin-top: 1rem; }
+
+/* ---------- footer ---------- */
+
+.site-footer {
+  border-top: 4px solid #d9a441;
+  background: #0b3d26;
+  color: #d9c9a3;
+  font-size: 0.9rem;
+}
+.site-footer .footer-inner { max-width: 1080px; margin: 0 auto; padding: 1.1rem 1rem; }
+.site-footer p { margin: 0 0 0.4rem; }
+.site-footer a { color: #f7f3e8; }
+.site-footer strong { color: #fff; }
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  h1 { font-size: 1.6rem; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .facts { grid-template-columns: 1fr; }
+  .filters { grid-template-columns: 1fr; }
+  .header-tag { display: none; }
+  .site-nav a { padding: 0.35rem 0.45rem; font-size: 0.88rem; }
+  .view { padding-top: 1rem; }
+}
